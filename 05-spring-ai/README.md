@@ -83,3 +83,32 @@ Run the application and tests:
 
 - Educational final project focused on AI plus architectural discipline.
 - External provider integration tests may require active credentials.
+
+## Minha versão: assistente de caixa para MEI
+
+### Melhorias
+- Correção: o valor é recebido em centavos e agora é devolvido em reais.
+- Validação: descrição e categoria obrigatórias; valor maior que zero.
+- Nova consulta: total gasto por categoria (REST e Tool Calling).
+- Nova categoria: `MATERIAL`.
+- Testes dos casos de uso, sem chamadas à OpenAI.
+
+### Como testar sem chave da OpenAI
+Requisitos: Java 25 e Docker em execução.
+
+```
+./gradlew test --tests dio.budgeting.TransactionUseCaseTest
+OPENAI_API_KEY=sem-chave ./gradlew bootRun
+```
+
+```
+curl -X POST localhost:8080/transactions -H "Content-Type: application/json" \
+  -d '{"description":"Cabo de rede","category":"MATERIAL","amount":8050}'
+curl localhost:8080/transactions/MATERIAL/total
+```
+
+O endpoint de voz (`/transactions/ai`) exige uma chave válida e não foi testado nesta versão.
+
+### Autoria
+Baseado em [dio-spring-boot-learning-track](https://github.com/digitalinnovationone/dio-spring-boot-learning-track).
+As melhorias foram desenvolvidas com apoio de IA (Claude).

@@ -17,9 +17,23 @@ public class PersistTransactionUseCase {
 
     @Tool(name = "persist-transaction", description = "Persiste uma nova transação financeira")
     public TransactionOutput execute(PersistTransactionInput input) {
+        validate(input);
+
         var transaction = transactionRepository.save(
                 new Transaction(input.description(), input.amount(), input.category()));
 
         return TransactionOutput.from(transaction);
+    }
+
+    private void validate(PersistTransactionInput input) {
+        if (input.description() == null || input.description().isBlank()) {
+            throw new IllegalArgumentException("A descrição do gasto é obrigatória.");
+        }
+        if (input.amount() <= 0) {
+            throw new IllegalArgumentException("O valor do gasto deve ser maior que zero.");
+        }
+        if (input.category() == null) {
+            throw new IllegalArgumentException("A categoria é obrigatória.");
+        }
     }
 }
